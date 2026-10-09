@@ -9,7 +9,7 @@ class ClaudeClient:
 
     def __init__(self, api_key: Optional[str] = None, model: Optional[str] = None):
         self.api_key = api_key or os.getenv('ANTHROPIC_API_KEY')
-        self.model = model or os.getenv('CLAUDE_MODEL', 'claude-sonnet-4-20250514')
+        self.model = model or os.getenv('CLAUDE_MODEL', 'claude-sonnet-5-5')
         self.max_tokens = int(os.getenv('CLAUDE_MAX_TOKENS', '4096'))
 
         if not self.api_key:

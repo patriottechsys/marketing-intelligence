@@ -23,9 +23,19 @@ AI-powered marketing optimization platform - Your Fractional CMO.
 
 ```bash
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=your-key
+export ANTHROPIC_API_KEY=<value of the shared secret, see "LLM API key" below>
 python web/app.py
 ```
+
+## LLM API key
+
+The Anthropic API key is the shared secret `Demo-Apps-Share-API-Key` in Azure Key Vault `kv-demo-apps-shared` (subscription "Demo Apps"). Fetch it with:
+
+```bash
+az keyvault secret show --vault-name kv-demo-apps-shared --name Demo-Apps-Share-API-Key --subscription "Demo Apps" --query value -o tsv
+```
+
+Set the result as `ANTHROPIC_API_KEY` (in the Render dashboard for deployments). The AI client raises an error if the key is missing. The model defaults to `claude-sonnet-5-5` and can be overridden with `CLAUDE_MODEL`.
 
 ## AI Conversation Modes
 
